@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Readiness Inventory | ENG101 | Salem Community College</title>
+<style>
+  /* ── Brand tokens ── */
+  :root {
+    --scc-green:   #016450;
+    --scc-green-dk:#014a3c;
+    --scc-green-lt:#e8f4f1;
+    --black:       #000000;
+    --dark-gray:   #B2B2B2;
+    --light-gray:  #D9D9D9;
+    --off-white:   #F7F7F7;
+    --white:       #FFFFFF;
+    --text:        #1a1a1a;
+    --text-muted:  #555555;
+    --radius:      6px;
+    --transition:  0.2s ease;
+  }
+
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--off-white);
+  }
+
+  /* ── Skip link (WCAG) ── */
+  .skip-link {
+    position: absolute; top: -9999px; left: 1rem;
+    background: var(--scc-green); color: var(--white);
+    padding: 0.5rem 1rem; border-radius: var(--radius);
+    font-weight: 700; z-index: 9999;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--scc-green);
+    color: var(--white);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .site-header .wordmark {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .site-header .separator {
+    width: 1px; height: 1.5rem;
+    background: rgba(255,255,255,0.4);
+  }
+  .site-header .course-label {
+    font-size: 0.8rem;
+    opacity: 0.75;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Main layout ── */
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--off-white);
+    padding: 0.6rem 0 0.4rem;
+    margin-bottom: 2rem;
+  }
+  .progress-track {
+    height: 5px;
+    background: var(--light-gray);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--scc-green);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 0.3rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Section wrappers ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Hero ── */
+  .hero {
+    border-left: 5px solid var(--scc-green);
+    padding: 1.5rem 1.75rem;
+    background: var(--white);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--scc-green);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--black);
+    margin-bottom: 0.75rem;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ── Section headers ── */
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--scc-green);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .section-header h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+
+  /* ── DOL Framework cards ── */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 560px) {
+    .framework-grid { grid-template-columns: 1fr; }
+  }
+  .framework-card {
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    position: relative;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .framework-card:hover {
+    border-color: var(--scc-green);
+    box-shadow: 0 2px 10px rgba(1,100,80,0.1);
+  }
+  .framework-card .card-num {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--light-gray);
+    line-height: 1;
+  }
+  .framework-card h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--scc-green);
+    margin-bottom: 0.35rem;
+    padding-right: 2rem;
+  }
+  .framework-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+  .framework-card .course-link {
+    font-size: 0.78rem;
+    color: var(--scc-green);
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .callout {
+    background: var(--scc-green-lt);
+    border-left: 4px solid var(--scc-green);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--scc-green-dk);
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  /* ── Inventory items ── */
+  .inventory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .inventory-item {
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    transition: border-color var(--transition);
+  }
+  .inventory-item.answered {
+    border-color: var(--scc-green);
+  }
+  .inventory-item .item-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.9rem;
+    line-height: 1.45;
+  }
+  .item-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--scc-green);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .rating-group {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .rating-btn {
+    flex: 1;
+    min-width: 130px;
+    border: 1.5px solid var(--light-gray);
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .rating-btn:hover {
+    border-color: var(--scc-green);
+    color: var(--scc-green);
+    background: var(--scc-green-lt);
+  }
+  .rating-btn.selected {
+    background: var(--scc-green);
+    border-color: var(--scc-green);
+    color: var(--white);
+  }
+  .rating-btn:focus-visible {
+    outline: 3px solid var(--scc-green);
+    outline-offset: 2px;
+  }
+
+  /* ── Reflection ── */
+  .reflection-intro {
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .reflection-intro strong {
+    color: var(--text);
+  }
+
+  .reflection-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .reflection-q {
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  .q-num {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--scc-green);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .reflection-q label {
+    display: block;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+  }
+  .reflection-q .q-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    font-style: italic;
+  }
+  .reflection-q textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    resize: vertical;
+    transition: border-color var(--transition);
+    background: var(--off-white);
+    line-height: 1.55;
+  }
+  .reflection-q textarea:focus {
+    outline: none;
+    border-color: var(--scc-green);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(1,100,80,0.12);
+  }
+  .word-count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 0.3rem;
+  }
+  .word-count.enough { color: var(--scc-green); font-weight: 600; }
+
+  /* ── Summary panel ── */
+  .summary-panel {
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary-panel h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .summary-cell {
+    text-align: center;
+    background: var(--off-white);
+    border-radius: var(--radius);
+    padding: 0.75rem 0.5rem;
+  }
+  .summary-cell .count {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--scc-green);
+    line-height: 1;
+  }
+  .summary-cell .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    line-height: 1.3;
+  }
+  .summary-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--light-gray);
+    padding-top: 0.75rem;
+    font-style: italic;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--scc-green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.75rem 1.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--scc-green-dk); transform: translateY(-1px); }
+  .btn:focus-visible { outline: 3px solid var(--scc-green); outline-offset: 3px; }
+  .btn:active { transform: translateY(0); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--scc-green);
+    border: 2px solid var(--scc-green);
+  }
+  .btn-secondary:hover { background: var(--scc-green-lt); }
+  .btn-print {
+    background: var(--white);
+    color: var(--text-muted);
+    border: 1.5px solid var(--light-gray);
+    font-size: 0.82rem;
+  }
+  .btn-print:hover { background: var(--off-white); color: var(--text); }
+
+  .btn-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  /* ── Completion ── */
+  .completion-hero {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--light-gray);
+    margin-bottom: 1.5rem;
+  }
+  .completion-icon {
+    width: 64px; height: 64px;
+    background: var(--scc-green-lt);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.75rem;
+  }
+  .completion-hero h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+  }
+  .completion-hero p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .submit-instructions {
+    background: var(--scc-green-lt);
+    border: 1.5px solid var(--scc-green);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .submit-instructions h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--scc-green-dk);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+  .submit-instructions p {
+    font-size: 0.88rem;
+    color: var(--scc-green-dk);
+    line-height: 1.55;
+  }
+
+  /* ── Print output ── */
+  .print-output {
+    display: none;
+    background: var(--white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    white-space: pre-wrap;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .print-output.visible { display: block; }
+
+  /* ── Utilities ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--light-gray);
+    margin: 2rem 0;
+  }
+
+  @media print {
+    .progress-bar-wrap, .btn-row, .site-header { display: none; }
+    body { background: white; font-size: 11pt; }
+    main { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <span class="wordmark">Salem Community College</span>
+  <span class="separator" aria-hidden="true"></span>
+  <span class="course-label">ENG101 · English Composition I</span>
+</header>
+
+<main id="main">
+
+  <!-- Progress -->
+  <div class="progress-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Activity progress">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">Step 1 of 4</div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1: Welcome
+  ══════════════════════════════════════ -->
+  <section class="section active" id="sec-welcome" aria-label="Welcome">
+    <div class="hero">
+      <div class="hero-eyebrow">Week 10 · AI Literacy Activity</div>
+      <h1>AI Readiness Inventory</h1>
+      <p>A check-in on where you stand — not a quiz, not a gotcha. Just an honest look at what you've learned, what you still have questions about, and where you're headed.</p>
+    </div>
+
+    <div class="section-header">
+      <p>This activity has four parts and takes about 20–30 minutes. You'll end with a short reflection to submit on Canvas.</p>
+    </div>
+
+    <div style="background:var(--white);border:1.5px solid var(--light-gray);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1.5rem;">
+      <p style="font-size:0.93rem;color:var(--text);line-height:1.6;">You've spent ten weeks writing alongside AI, reading about it, and forming opinions about it — whether you meant to or not. This isn't about getting the right answers. It's about figuring out where you actually are, so you can walk into ENG102 knowing something real about yourself as a writer in an AI world.</p>
+      <p style="font-size:0.93rem;color:var(--text);margin-top:0.75rem;line-height:1.6;"><strong>No generative AI for this one.</strong> I want your actual thoughts.</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goTo('sec-framework')">Let's get started →</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2: DOL Framework
+  ══════════════════════════════════════ -->
+  <section class="section" id="sec-framework" aria-label="Where the world is going">
+    <div class="section-header">
+      <div class="section-num">Part 1 of 3 · Context</div>
+      <h2>Where the World Is Going</h2>
+      <p>In February 2026, the U.S. Department of Labor released an AI Literacy Framework — a guide to what AI literacy actually means for the workforce. Here's what's interesting: you've been working on most of it already.</p>
+    </div>
+
+    <div class="framework-grid">
+
+      <div class="framework-card">
+        <span class="card-num" aria-hidden="true">1</span>
+        <h3>Understand AI Principles</h3>
+        <p>Understanding AI's core concepts, capabilities, and limitations — creating the foundation for effective use.</p>
+        <span class="course-link">↳ Week 2: Writing in the Age of AI</span>
+      </div>
+
+      <div class="framework-card">
+        <span class="card-num" aria-hidden="true">2</span>
+        <h3>Explore AI Uses</h3>
+        <p>Directly exploring different AI tools and relevant use cases, and how AI can complement human expertise.</p>
+        <span class="course-link">↳ Writing Style Analysis activity</span>
+      </div>
+
+      <div class="framework-card">
+        <span class="card-num" aria-hidden="true">3</span>
+        <h3>Direct AI Effectively</h3>
+        <p>Understanding how to provide the right context to AI and how to create clear prompts that produce effective outputs.</p>
+        <span class="course-link">↳ Delegation: Problem → Platform → Task</span>
+      </div>
+
+      <div class="framework-card">
+        <span class="card-num" aria-hidden="true">4</span>
+        <h3>Evaluate AI Outputs</h3>
+        <p>Assessing AI-generated results for accuracy and relevance, and understanding how to iterate on AI outputs.</p>
+        <span class="course-link">↳ Discernment + Diligence</span>
+      </div>
+
+      <div class="framework-card" style="grid-column: 1 / -1;">
+        <span class="card-num" aria-hidden="true">5</span>
+        <h3>Use AI Responsibly</h3>
+        <p>Using AI in ethical and secure ways, protecting critical information, and ensuring accountability for outcomes. Including being transparent about when and how you used it.</p>
+        <span class="course-link">↳ Your AI policy disclosures across all three essays</span>
+      </div>
+
+    </div>
+
+    <div class="callout" role="note">
+      This isn't just about this class. These are the skills employers are going to look for. You've been building them all semester.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goTo('sec-inventory')">Next: Your inventory →</button>
+      <button class="btn btn-secondary" onclick="goTo('sec-welcome')">← Back</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3: Inventory
+  ══════════════════════════════════════ -->
+  <section class="section" id="sec-inventory" aria-label="Self-assessment inventory">
+    <div class="section-header">
+      <div class="section-num">Part 2 of 3 · Inventory</div>
+      <h2>Where You Are</h2>
+      <p>For each statement below, pick the response that's most honest. There are no wrong answers — and no one is grading this part. It's just thinking on paper.</p>
+    </div>
+
+    <div class="inventory-list" id="inventoryList">
+      <!-- Items injected by JS -->
+    </div>
+
+    <div id="inventoryWarning" style="display:none;background:#fff3cd;border:1.5px solid #ffc107;border-radius:var(--radius);padding:0.85rem 1.1rem;font-size:0.88rem;color:#7a5a00;margin-bottom:1rem;" role="alert">
+      Please respond to all statements before continuing.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="checkInventory()">Next: Reflection →</button>
+      <button class="btn btn-secondary" onclick="goTo('sec-framework')">← Back</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4: Reflection
+  ══════════════════════════════════════ -->
+  <section class="section" id="sec-reflection" aria-label="Reflection questions">
+    <div class="section-header">
+      <div class="section-num">Part 3 of 3 · Reflection</div>
+      <h2>Where You're Going</h2>
+    </div>
+
+    <div class="reflection-intro">
+      <strong>This is the part you submit.</strong> Answer these three questions as honestly and specifically as you can. Vague answers won't help you — or me. Each response should be at least 2–3 sentences. Together they should add up to roughly one page when pasted into a document.
+    </div>
+
+    <div class="summary-panel" id="summaryPanel">
+      <h3>Your inventory at a glance</h3>
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <div class="count" id="countGot">–</div>
+          <div class="label">I've got this</div>
+        </div>
+        <div class="summary-cell">
+          <div class="count" id="countFiguring">–</div>
+          <div class="label">Still figuring it out</div>
+        </div>
+        <div class="summary-cell">
+          <div class="count" id="countLost">–</div>
+          <div class="label">Don't know where to start</div>
+        </div>
+      </div>
+      <p class="summary-note">Keep this in mind as you answer the questions below.</p>
+    </div>
+
+    <div class="reflection-questions">
+
+      <div class="reflection-q">
+        <div class="q-num">Question 1</div>
+        <label for="q1">Which statement from the inventory gave you the most pause — and why?</label>
+        <p class="q-note">What does your reaction to it tell you about where you still have work to do?</p>
+        <textarea id="q1" placeholder="Be specific. Name the statement and explain what it made you think about..." oninput="updateWordCount('q1','wc1')"></textarea>
+        <div class="word-count" id="wc1">0 words</div>
+      </div>
+
+      <div class="reflection-q">
+        <div class="q-num">Question 2</div>
+        <label for="q2">How has your thinking about AI changed — or not changed — over this semester?</label>
+        <p class="q-note">Be specific. Point to something that actually shifted something for you, or explain honestly why nothing did.</p>
+        <textarea id="q2" placeholder="Think back to Week 1. What did you think about AI then? What do you think now?..." oninput="updateWordCount('q2','wc2')"></textarea>
+        <div class="word-count" id="wc2">0 words</div>
+      </div>
+
+      <div class="reflection-q">
+        <div class="q-num">Question 3</div>
+        <label for="q3">You're about to go into ENG102 — and into a workforce that expects AI literacy. What's the one thing you most want to remember about working alongside AI as a writer?</label>
+        <p class="q-note">Not what you think I want to hear. What do you actually want to hold onto?</p>
+        <textarea id="q3" placeholder="This can be something you learned, something you're still working on, or something you want to figure out..." oninput="updateWordCount('q3','wc3')"></textarea>
+        <div class="word-count" id="wc3">0 words</div>
+      </div>
+
+    </div>
+
+    <div id="reflectionWarning" style="display:none;background:#fff3cd;border:1.5px solid #ffc107;border-radius:var(--radius);padding:0.85rem 1.1rem;font-size:0.88rem;color:#7a5a00;margin-bottom:1rem;" role="alert">
+      Please write a response to each question before continuing.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="checkReflection()">Finish & get my results →</button>
+      <button class="btn btn-secondary" onclick="goTo('sec-inventory')">← Back</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5: Completion
+  ══════════════════════════════════════ -->
+  <section class="section" id="sec-complete" aria-label="Activity complete">
+
+    <div class="completion-hero">
+      <div class="completion-icon" aria-hidden="true">✓</div>
+      <h2>Nice work.</h2>
+      <p>You've completed the AI Readiness Inventory. Now copy your responses and submit them on Canvas.</p>
+    </div>
+
+    <div class="submit-instructions">
+      <h3>How to submit</h3>
+      <p>Click "Copy my responses" below to copy your reflection answers to your clipboard. Then paste them into the <strong>Weekly Page #4</strong> assignment on Canvas — either directly in the text box or in a Word doc. You don't need to submit your inventory ratings, just your written reflections.</p>
+    </div>
+
+    <div class="summary-panel">
+      <h3>Your inventory summary</h3>
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <div class="count" id="countGot2">–</div>
+          <div class="label">I've got this</div>
+        </div>
+        <div class="summary-cell">
+          <div class="count" id="countFiguring2">–</div>
+          <div class="label">Still figuring it out</div>
+        </div>
+        <div class="summary-cell">
+          <div class="count" id="countLost2">–</div>
+          <div class="label">Don't know where to start</div>
+        </div>
+      </div>
+      <p class="summary-note" id="summaryComment"></p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="copyResponses()" id="copyBtn">Copy my responses</button>
+      <button class="btn btn-print" onclick="showPrintOutput()">Show text to copy manually</button>
+    </div>
+
+    <div class="print-output" id="printOutput"></div>
+
+  </section>
+
+</main>
+
+<script>
+// ── Data ──────────────────────────────────────────────
+const inventoryItems = [
+  { tag: "Discernment", text: "I can tell the difference between AI output that's accurate and useful versus AI output that sounds convincing but isn't." },
+  { tag: "Fluency", text: "I know what my own writing voice sounds like well enough to notice when it's gone — or when something doesn't sound like me." },
+  { tag: "Diligence", text: "I know how to verify whether something an AI told me is actually true, and I understand why that's my responsibility, not the AI's." },
+  { tag: "Delegation", text: "I have a sense of which parts of a writing task I should keep for myself and which parts I could reasonably hand off to AI." },
+  { tag: "Reflection", text: "I can connect ideas from what I've read and learned to my own experience in a way that AI genuinely cannot replicate." },
+  { tag: "Generative vs. Assistive", text: "I could explain to someone else — clearly, in my own words — the difference between using AI to write for you versus using AI to help you write." },
+  { tag: "Evaluate AI Outputs", text: "When I read something AI-generated, I can usually tell something is off, even if I can't always say exactly what." },
+  { tag: "Use AI Responsibly", text: "I understand why being transparent about AI use matters — not just as a rule to follow, but as a matter of honesty and accountability." },
+  { tag: "Direct AI Effectively", text: "I know enough about what AI is good at and bad at to give it useful instructions rather than just hoping it figures out what I need." },
+  { tag: "Big Picture", text: "I feel like I'm leaving this course with a clearer sense of what AI can and can't do — and what that means for me as a writer going forward." },
+];
+
+const ratings = [
+  { value: "got", label: "I've got this" },
+  { value: "figuring", label: "Still figuring it out" },
+  { value: "lost", label: "Don't know where to start" },
+];
+
+const responses = {};
+const sectionOrder = ['sec-welcome','sec-framework','sec-inventory','sec-reflection','sec-complete'];
+
+// ── Build inventory ───────────────────────────────────
+function buildInventory() {
+  const list = document.getElementById('inventoryList');
+  inventoryItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'inventory-item';
+    div.id = `item-${i}`;
+    div.innerHTML = `
+      <div class="item-tag">${item.tag}</div>
+      <div class="item-text">${item.text}</div>
+      <div class="rating-group" role="group" aria-label="Rate your confidence: ${item.text}">
+        ${ratings.map(r => `
+          <button
+            class="rating-btn"
+            data-item="${i}"
+            data-value="${r.value}"
+            onclick="selectRating(${i}, '${r.value}', this)"
+            aria-pressed="false"
+          >${r.label}</button>
+        `).join('')}
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function selectRating(itemIndex, value, btn) {
+  responses[`item_${itemIndex}`] = value;
+  const group = btn.closest('.rating-group');
+  group.querySelectorAll('.rating-btn').forEach(b => {
+    b.classList.remove('selected');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  btn.classList.add('selected');
+  btn.setAttribute('aria-pressed', 'true');
+  document.getElementById(`item-${itemIndex}`).classList.add('answered');
+}
+
+// ── Navigation ────────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  updateProgress(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (id === 'sec-reflection') buildSummary();
+  if (id === 'sec-complete') buildCompletion();
+}
+
+function updateProgress(id) {
+  const idx = sectionOrder.indexOf(id);
+  const pct = Math.round((idx / (sectionOrder.length - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Step ${idx + 1} of ${sectionOrder.length}`;
+  document.querySelector('.progress-bar-wrap').setAttribute('aria-valuenow', pct);
+}
+
+// ── Validation ────────────────────────────────────────
+function checkInventory() {
+  const unanswered = inventoryItems.some((_, i) => !responses[`item_${i}`]);
+  const warn = document.getElementById('inventoryWarning');
+  if (unanswered) {
+    warn.style.display = 'block';
+    warn.focus();
+    return;
+  }
+  warn.style.display = 'none';
+  goTo('sec-reflection');
+}
+
+function checkReflection() {
+  const q1 = document.getElementById('q1').value.trim();
+  const q2 = document.getElementById('q2').value.trim();
+  const q3 = document.getElementById('q3').value.trim();
+  const warn = document.getElementById('reflectionWarning');
+  if (!q1 || !q2 || !q3) {
+    warn.style.display = 'block';
+    warn.focus();
+    return;
+  }
+  warn.style.display = 'none';
+  goTo('sec-complete');
+}
+
+// ── Summary ───────────────────────────────────────────
+function getCounts() {
+  let got = 0, figuring = 0, lost = 0;
+  inventoryItems.forEach((_, i) => {
+    const v = responses[`item_${i}`];
+    if (v === 'got') got++;
+    else if (v === 'figuring') figuring++;
+    else if (v === 'lost') lost++;
+  });
+  return { got, figuring, lost };
+}
+
+function buildSummary() {
+  const c = getCounts();
+  document.getElementById('countGot').textContent = c.got;
+  document.getElementById('countFiguring').textContent = c.figuring;
+  document.getElementById('countLost').textContent = c.lost;
+}
+
+function buildCompletion() {
+  const c = getCounts();
+  document.getElementById('countGot2').textContent = c.got;
+  document.getElementById('countFiguring2').textContent = c.figuring;
+  document.getElementById('countLost2').textContent = c.lost;
+
+  let note = '';
+  if (c.lost > 3) note = "You've got some things to work on — and that's useful to know. Use your reflection to dig into where those gaps are.";
+  else if (c.got >= 7) note = "You're leaving this course with a strong foundation. The reflection questions will help you articulate what you've actually built.";
+  else note = "A mix of confidence and questions is exactly where most writers are right now. That's honest — and honest is what this essay needs.";
+  document.getElementById('summaryComment').textContent = note;
+}
+
+// ── Word count ────────────────────────────────────────
+function updateWordCount(textareaId, counterId) {
+  const text = document.getElementById(textareaId).value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  const el = document.getElementById(counterId);
+  el.textContent = words + (words === 1 ? ' word' : ' words');
+  el.className = 'word-count' + (words >= 50 ? ' enough' : '');
+}
+
+// ── Copy / output ─────────────────────────────────────
+function getResponseText() {
+  const c = getCounts();
+  const q1 = document.getElementById('q1').value.trim();
+  const q2 = document.getElementById('q2').value.trim();
+  const q3 = document.getElementById('q3').value.trim();
+
+  const itemLines = inventoryItems.map((item, i) => {
+    const v = responses[`item_${i}`] || '—';
+    const label = ratings.find(r => r.value === v)?.label || v;
+    return `  [${label}] ${item.text}`;
+  }).join('\n');
+
+  return `WEEKLY PAGE #4 — AI Readiness Inventory
+ENG101 · Salem Community College
+Completed: ${new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'})}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INVENTORY SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+I've got this: ${c.got}  |  Still figuring it out: ${c.figuring}  |  Don't know where to start: ${c.lost}
+
+My ratings:
+${itemLines}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REFLECTION RESPONSES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Question 1: Which statement from the inventory gave you the most pause — and why?
+${q1}
+
+Question 2: How has your thinking about AI changed — or not changed — over this semester?
+${q2}
+
+Question 3: What's the one thing you most want to remember about working alongside AI as a writer?
+${q3}`;
+}
+
+function copyResponses() {
+  const text = getResponseText();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied! ✓';
+    btn.style.background = '#014a3c';
+    setTimeout(() => {
+      btn.textContent = 'Copy my responses';
+      btn.style.background = '';
+    }, 2500);
+  }).catch(() => showPrintOutput());
+}
+
+function showPrintOutput() {
+  const el = document.getElementById('printOutput');
+  el.textContent = getResponseText();
+  el.classList.add('visible');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Init ──────────────────────────────────────────────
+buildInventory();
+updateProgress('sec-welcome');
+</script>
+</body>
+</html>
